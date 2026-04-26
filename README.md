@@ -31,6 +31,8 @@ A full-stack **Health Management System** built as a DBMS course project. The ap
 ```
 health-system/
 ├── backend/
+│   ├── .env             # Local credentials (gitignored)
+│   ├── .env.example     # Template for environment variables
 │   ├── db.js            # MySQL connection configuration
 │   ├── server.js        # Express REST API (CRUD endpoints)
 │   ├── package.json     # Node.js dependencies
@@ -129,16 +131,23 @@ Run the SQL commands from the **SQL Setup** section above in your MySQL client t
 
 ### 3. Configure Database Connection
 
-Edit `backend/db.js` and update the MySQL credentials:
+Copy the example environment file and fill in your MySQL credentials:
 
-```js
-const db = mysql.createConnection({
-    host: "127.0.0.1",
-    user: "root",
-    password: "YOUR_MYSQL_PASSWORD",
-    database: "health_management_system"
-});
+```bash
+cd backend
+cp .env.example .env
 ```
+
+Then edit `backend/.env` with your actual password:
+
+```env
+DB_HOST=127.0.0.1
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=health_management_system
+```
+
+> **Note:** The `.env` file is gitignored and will never be pushed to GitHub.
 
 ### 4. Install Dependencies & Start the Server
 
